@@ -3,7 +3,6 @@ CHIP Memory {
     OUT out[16];
 
     PARTS:
-    // Send "load" only to the part that the address points to.
     DMux4Way(in=load, sel=address[13..14], a=ramLoadA, b=ramLoadB, c=screenLoad);
     Or(a=ramLoadA, b=ramLoadB, out=ramLoad);
 
@@ -11,7 +10,6 @@ CHIP Memory {
     Screen(in=in, load=screenLoad, address=address[0..12], out=screenOut);
     Keyboard(out=keyboardOut);
 
-    // Read from the part that the address points to.
     Mux4Way16(a=ramOut, b=ramOut, c=screenOut, d=keyboardOut,
               sel=address[13..14], out=out);
 }
